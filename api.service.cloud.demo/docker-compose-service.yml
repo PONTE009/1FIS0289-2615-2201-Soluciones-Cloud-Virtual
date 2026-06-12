@@ -1,0 +1,35 @@
+services:
+  postgres-local:
+    image: postgres:16-alpine
+    container_name: postgres-local-upc
+    environment:
+      POSTGRES_DB: db_upc_soluciones
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - upc_network
+  app-service:
+    image: img-service-cloud-demo:latest
+    container_name: service-cloud-demo-container
+    environment:
+      POSTGRES_HOST: postgres-local-upc
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: db_upc_soluciones
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "80:8090"
+    restart: unless-stopped
+    networks:
+      - upc_network
+
+volumes:
+  postgres_data:
+
+networks:
+  upc_network:
+    name: upc_network

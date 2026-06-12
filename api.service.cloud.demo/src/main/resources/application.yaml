@@ -1,0 +1,23 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: api.service.cloud.demo
+  devtools:
+    restart:
+      enabled: false
+  api-docs:
+    path: /swagger-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5437}/${POSTGRES_DB:db_upc_soluciones}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
